@@ -1,0 +1,1 @@
+This is a crash dummy project to check if the security measures I put can catch basic security risks and flaws during the CI proccess.

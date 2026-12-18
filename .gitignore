@@ -1,0 +1,5 @@
+# Compiled binaries / objects
+*.o
+*.out
+app
+build/s

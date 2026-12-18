@@ -1,9 +1,15 @@
 rules:
   - id: enforce-secure-bounds-checking
-    patterns:
+    pattern-either:
+      - pattern: strcpy($BUFF, $SRC)
       - pattern: std::strcpy($BUFF, $SRC)
-    message: "CRITICAL SECURITY FLAW: Banned memory operation detected. 'std::strcpy' does not validate destination buffer boundaries and introduces high risk of Stack-Based Buffer Overflow / Remote Code Execution (RCE). Remediate immediately using 'strncpy' or modern bounded strings."
-    languages:
-      - cpp
-      - c
+      - pattern: strcat($BUFF, $SRC)
+      - pattern: std::strcat($BUFF, $SRC)
+      - pattern: sprintf($BUFF, ...)
+      - pattern: std::sprintf($BUFF, ...)
+      - pattern: gets($BUFF)
+    message: >-
+      Unsafe unbounded C string function detected. Use bounded alternatives
+      (strncpy/snprintf) or std::string to prevent buffer overflows.
+    languages: [cpp, c]
     severity: ERROR
