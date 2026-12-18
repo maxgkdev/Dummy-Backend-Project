@@ -1,0 +1,27 @@
+name: Build-and-Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Sanitizer Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Compile with Warnings & Sanitizers
+        run: >
+          g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror
+          -fsanitize=address,undefined
+          src/vulnerable.cpp -o app
+
+      - name: Run Binary
+        run: ./app

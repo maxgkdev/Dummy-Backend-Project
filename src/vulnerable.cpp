@@ -1,10 +1,12 @@
 #include <iostream>
 #include <cstring>
 
-void process_user_input(char* input) {
+void process_user_input(const char* input) {
     // Allocate fixed buffer space
     const int BUFFER_SIZE = 8;
     char secure_buffer[BUFFER_SIZE];
+
+    if (input == nullptr) return;
 
     // REMEDIATION: strncpy requires the destination size limit.
     // We pass BUFFER_SIZE - 1 to guarantee room for the null-terminator string ending (\0).
@@ -17,7 +19,7 @@ void process_user_input(char* input) {
 }
 
 int main() {
-    char* malicious_payload = "super_long_string_that_will_overflow_the_buffer";
+    const char* malicious_payload = "super_long_string_that_will_overflow_the_buffer";
     process_user_input(malicious_payload);
     return 0;
 }
